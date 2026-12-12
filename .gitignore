@@ -66,3 +66,7 @@ httrack_shkoon/
 
 # Old LO2S mirrored subdirectory
 jordanlago.com/
+
+# Source footage and CMS scratch files
+*.mov
+*.working
