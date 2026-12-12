@@ -14,7 +14,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Upload to Cloudinary
-    const result = await uploadToCloudinary(file, 'lo2s')
+    const result = await uploadToCloudinary(file, 'jordan_lago_media')
     
     return NextResponse.json({
       success: true,

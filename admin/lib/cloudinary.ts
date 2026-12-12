@@ -19,11 +19,11 @@ export interface CloudinaryUploadResult {
 }
 
 /**
- * Upload file to Cloudinary with LO2S-specific transformations
+ * Upload file to Cloudinary with Jordan Lago Media-specific transformations
  */
 export async function uploadToCloudinary(
   file: File,
-  folder: string = 'lo2s'
+  folder: string = 'jordan_lago_media'
 ): Promise<CloudinaryUploadResult> {
   try {
     // Convert File to base64 for upload

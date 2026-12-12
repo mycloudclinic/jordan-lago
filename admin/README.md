@@ -1,13 +1,13 @@
-# 🎨 LO2S Admin PWA
+# 🎨 Jordan Lago Media Admin PWA
 
-Beautiful, Apple-style Progressive Web App for managing the LO2S portfolio website.
+Beautiful, Apple-style Progressive Web App for managing the Jordan Lago Media portfolio website.
 
 ## ✨ Features
 
 - **📱 PWA** - Install on any device (desktop, tablet, mobile)
 - **🎨 Apple-style UI** - Clean, modern interface following Human Interface Guidelines
 - **☁️ Cloudinary Integration** - Automatic image/video optimization and CDN delivery
-- **🔄 Static Site Generation** - Updates your existing LO2S website automatically
+- **🔄 Static Site Generation** - Updates your existing Jordan Lago Media website automatically
 - **🖼️ Media Management** - Drag & drop upload with real-time processing
 - **📊 Project Management** - Full CRUD operations for portfolio projects
 - **🎯 Category System** - Organize projects by service types
@@ -23,9 +23,9 @@ node scripts/setup.js
 
 ### 2. Configure Cloudinary
 1. Go to [Cloudinary Console](https://cloudinary.com/console/settings/upload)
-2. Create upload preset: `lo2s_preset`
+2. Create upload preset: `jordan_lago_preset`
 3. Set to "Unsigned" mode
-4. Configure folder: `lo2s`
+4. Configure folder: `jordan_lago_media`
 
 ### 3. Start Development
 ```bash
@@ -71,7 +71,7 @@ interface Project {
 
 ## 🎯 Integration
 
-The admin app integrates seamlessly with your existing LO2S static site:
+The admin app integrates seamlessly with your existing Jordan Lago Media static site:
 
 - **Reads existing projects** from work.json
 - **Maintains file structure** (work/*.html, _next/*, etc.)

@@ -1,8 +1,11 @@
 #!/usr/bin/env node
 /**
- * Neon Database Setup Script for LO2S Admin
+ * Neon Database Setup Script for Jordan Lago Media Admin
  * Sets up PostgreSQL database with Prisma migrations
  */
+
+// Load environment variables from .env.local
+require('dotenv').config({ path: '.env.local' })
 
 const { exec } = require('child_process')
 const fs = require('fs-extra')

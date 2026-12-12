@@ -1,24 +1,28 @@
 'use client'
 
-import { useState } from 'react'
+import { useId, useState } from 'react'
 
 interface UploadWidgetProps {
   onUpload?: (url: string) => void
   acceptedTypes?: string
   buttonText?: string
   buttonColor?: string
+  inputId?: string
 }
 
 export default function UploadWidget({ 
   onUpload, 
   acceptedTypes = "image/*,video/*",
   buttonText = "📤 Upload Files",
-  buttonColor = "bg-green-500 hover:bg-green-600"
+  buttonColor = "bg-green-500 hover:bg-green-600",
+  inputId
 }: UploadWidgetProps) {
   const CLOUD_NAME = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME || 'jlago'
   const UPLOAD_PRESET = process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET || 'lago_preset'
   const [isUploading, setIsUploading] = useState(false)
   const [uploadedFiles, setUploadedFiles] = useState<string[]>([])
+  const autoId = useId()
+  const controlId = inputId || `upload-${autoId}`
 
   const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const files = event.target.files
@@ -74,11 +78,11 @@ export default function UploadWidget({
           accept={acceptedTypes}
           onChange={handleFileUpload}
           className="hidden"
-          id="file-upload-widget"
+          id={controlId}
           disabled={isUploading}
         />
         <label 
-          htmlFor="file-upload-widget"
+          htmlFor={controlId}
           className={`
             inline-block w-full text-white py-3 rounded-xl text-center font-medium transition-colors cursor-pointer
             ${isUploading ? 'bg-gray-500 cursor-not-allowed' : buttonColor}
@@ -108,19 +112,6 @@ export default function UploadWidget({
         </div>
       )}
 
-      {/* Cloudinary Setup Instructions */}
-      <div className="p-4 bg-yellow-500/20 border border-yellow-500/30 rounded-xl">
-        <h4 className="text-yellow-300 font-medium mb-2">⚠️ Cloudinary Setup Required</h4>
-        <p className="text-sm text-yellow-200 mb-2">
-          To upload files, you need to create an upload preset in Cloudinary:
-        </p>
-        <ol className="text-xs text-yellow-200 space-y-1">
-          <li>1. Go to <a href="https://cloudinary.com/console/settings/upload" target="_blank" className="underline">Cloudinary Console</a></li>
-          <li>2. Create upload preset: <code className="bg-black/20 px-1 rounded">lago_preset</code></li>
-          <li>3. Set to "Unsigned" mode</li>
-          <li>4. Configure folder: <code className="bg-black/20 px-1 rounded">lago</code></li>
-        </ol>
-      </div>
     </div>
   )
 }

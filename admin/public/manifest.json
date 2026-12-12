@@ -1,7 +1,7 @@
 {
-  "name": "LO2S Admin - Portfolio Management",
-  "short_name": "LO2S Admin",
-  "description": "Professional portfolio management system for LO2S creative studio. Upload, edit, and manage projects seamlessly across all devices.",
+  "name": "Jordan Lago Media Admin - Portfolio Management",
+  "short_name": "JLM Admin",
+  "description": "Professional portfolio management system for Jordan Lago Media. Upload, edit, and manage projects seamlessly across all devices.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#000000",

@@ -36,7 +36,7 @@ export async function seedCategories() {
 }
 
 /**
- * Import existing LO2S projects from JSON data
+ * Import existing Jordan Lago Media projects from JSON data
  */
 export async function importExistingProjects() {
   // This will read the existing work.json and import projects

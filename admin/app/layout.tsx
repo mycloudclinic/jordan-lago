@@ -8,15 +8,15 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  title: 'LAGO Admin',
-  description: 'Portfolio management system for LAGO creative studio',
+  title: 'Jordan Lago Media Admin',
+  description: 'Portfolio management system for Jordan Lago Media',
   manifest: '/manifest.json',
   themeColor: '#000000',
   viewport: 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
-    title: 'LAGO Admin',
+    title: 'Jordan Lago Media Admin',
   },
   icons: {
     apple: '/icon-192x192.png',

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Setup script for LO2S Admin PWA
+ * Setup script for Jordan Lago Media Admin PWA
  * Initializes database, imports existing projects, and sets up Cloudinary
  */
 
@@ -8,7 +8,7 @@ const { exec } = require('child_process')
 const fs = require('fs-extra')
 const path = require('path')
 
-console.log('🚀 Setting up LO2S Admin PWA...')
+console.log('🚀 Setting up Jordan Lago Media Admin PWA...')
 console.log('=' * 50)
 
 async function runCommand(command, description) {
@@ -63,7 +63,7 @@ WORK_PAGES_PATH="../work"
 ASSETS_PATH="../d2csodhem33bqt.cloudfront.net/uploads"
 
 # Admin app
-NEXTAUTH_SECRET="lo2s-admin-secret-2024"
+NEXTAUTH_SECRET="jordan-lago-media-admin-secret-2024"
 NEXTAUTH_URL="http://localhost:3001"
 `
       await fs.writeFile(envPath, envTemplate)
@@ -73,9 +73,9 @@ NEXTAUTH_URL="http://localhost:3001"
     // 6. Create Cloudinary upload preset info
     console.log('\n📋 Cloudinary Setup Instructions:')
     console.log('1. Go to https://cloudinary.com/console/settings/upload')
-    console.log('2. Create a new upload preset named: "lo2s_preset"')
+    console.log('2. Create a new upload preset named: "jordan_lago_preset"')
     console.log('3. Set it to "Unsigned" mode')
-    console.log('4. Configure folder: "lo2s"')
+    console.log('4. Configure folder: "jordan_lago_media"')
     console.log('5. Enable auto-optimization and format conversion')
     
     console.log('\n🎉 Setup complete!')

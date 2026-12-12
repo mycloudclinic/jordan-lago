@@ -3,7 +3,7 @@ export default function SimplePage() {
     <div className="min-h-screen bg-gradient-to-br from-gray-900 to-black p-8">
       <div className="max-w-4xl mx-auto">
         <div className="bg-black/40 backdrop-blur-xl border border-white/20 rounded-2xl p-8 text-white">
-          <h1 className="text-4xl font-bold mb-4">LO2S Admin</h1>
+          <h1 className="text-4xl font-bold mb-4">Jordan Lago Media Admin</h1>
           <p className="text-gray-300 mb-8">Portfolio Management System</p>
           
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">

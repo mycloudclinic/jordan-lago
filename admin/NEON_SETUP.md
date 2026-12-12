@@ -1,6 +1,6 @@
-# Neon Database Setup for LO2S Admin
+# Neon Database Setup for Jordan Lago Media Admin
 
-This guide will help you set up your LO2S admin system with Neon PostgreSQL database.
+This guide will help you set up your Jordan Lago Media admin system with Neon PostgreSQL database.
 
 ## Prerequisites
 
@@ -11,7 +11,7 @@ This guide will help you set up your LO2S admin system with Neon PostgreSQL data
 
 1. Go to [neon.tech](https://neon.tech/) and sign up/login
 2. Create a new project
-3. Choose a project name (e.g., "lo2s-admin")
+3. Choose a project name (e.g., "jordan-lago-media-admin")
 4. Select a region close to your users
 5. Copy the connection string from the dashboard
 
@@ -36,7 +36,7 @@ WORK_PAGES_PATH="../work"
 ASSETS_PATH="../d2csodhem33bqt.cloudfront.net/uploads"
 
 # Admin app
-NEXTAUTH_SECRET="lo2s-admin-secret-2024"
+NEXTAUTH_SECRET="jordan-lago-media-admin-secret-2024"
 NEXTAUTH_URL="http://localhost:3001"
 ```
 
@@ -110,4 +110,4 @@ When deploying to production:
 
 - [Neon Documentation](https://neon.tech/docs)
 - [Prisma Documentation](https://www.prisma.io/docs)
-- [LO2S Admin Issues](https://github.com/mycloudclinic/jordan-lago/issues)
+- [Jordan Lago Media Admin Issues](https://github.com/mycloudclinic/jordan-lago/issues)
