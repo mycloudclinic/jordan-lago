@@ -1,0 +1,40 @@
+# jordanlago.com — Apache equivalent of vercel.json (cleanUrls, no trailing slash)
+
+Options -Indexes
+DirectorySlash Off
+DirectoryIndex index.html
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Old mirrored sub-paths -> root
+  RewriteRule ^(?:lo2s\.com|jordanlago\.com)/(.*)$ /$1 [R=301,L]
+
+  # /index.html -> /
+  RewriteCond %{THE_REQUEST} ^[A-Z]+\s/((?:[^?\s]*/)?)index(?:\.html)+[?\s]
+  RewriteRule ^ /%1 [R=301,L]
+
+  # /page.html (and /page.html.html.html) -> /page
+  RewriteCond %{THE_REQUEST} ^[A-Z]+\s/([^?\s]*?)(?:\.html)+[?\s]
+  RewriteRule ^ /%1 [R=301,L]
+
+  # /page/ -> /page when page.html exists
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+  # Serve /page from page.html (wins over a same-named directory, e.g. /work)
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^(.+)$ $1.html [L]
+</IfModule>
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “ea-php83” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php83 .php .php8 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit
