@@ -6,11 +6,18 @@ DirectoryIndex index.html
 
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"
+  # Pages and page data change in place; always revalidate them
+  <FilesMatch "\.(html|json)$|_buildManifest\.js$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
 </IfModule>
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+
+  # Pages removed with the old placeholder content
+  RewriteRule ^(?:archive|legal)(?:\.html)?/?$ / [R=302,L]
 
   # Old mirrored sub-paths -> root
   RewriteRule ^(?:lo2s\.com|jordanlago\.com)/(.*)$ /$1 [R=301,L]
